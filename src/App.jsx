@@ -1,36 +1,85 @@
-import Terminal from './components/Terminal'
-import TerminalWindow from './components/TerminalWindow'
+import { useEffect, useState } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import Navbar from './components/Navbar'
+import { navRoutes } from './data'
+import Footer from './components/Footer'
+import { ProjectModal } from './components/ProjectViews'
+import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
+import WorkPage from './pages/WorkPage'
+import StackPage from './pages/StackPage'
+import ExperiencePage from './pages/ExperiencePage'
+import AwardsPage from './pages/AwardsPage'
+import ContactPage from './pages/ContactPage'
+
+const VALID_ROUTES = new Set(navRoutes.map((r) => r.id))
+
+function readHashRoute() {
+  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase()
+  return VALID_ROUTES.has(hash) ? hash : 'home'
+}
 
 export default function App() {
+  const [route, setRoute] = useState(readHashRoute)
+  const [selectedProject, setSelectedProject] = useState(null)
+
+  useEffect(() => {
+    const onHash = () => setRoute(readHashRoute())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const lenis = new Lenis({ anchors: true })
+    let frame
+    const raf = (t) => {
+      lenis.raf(t)
+      frame = requestAnimationFrame(raf)
+    }
+    frame = requestAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(frame)
+      lenis.destroy()
+    }
+  }, [])
+
+  const navigate = (next) => {
+    const target = VALID_ROUTES.has(next) ? next : 'home'
+    setRoute(target)
+    window.location.hash = target === 'home' ? '' : `#${target}`
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <main className="flex min-h-screen items-start justify-center bg-zinc-950 p-4 sm:items-center">
-      <TerminalWindow>
-        <p className="text-zinc-400">$ whoami</p>
+    <div className="relative min-h-screen bg-void text-ink">
+      {/* Background architectural grid & subtle cyan radial ambiance */}
+      <div className="bg-grid-canvas bg-grid-mask pointer-events-none fixed inset-0 z-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[520px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(34,211,238,0.09),transparent)]"
+      />
 
-        <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-center">
-          <img
-            src="/profile.jpeg"
-            alt="Md. Mahmud Hossain"
-            className="h-32 w-32 rounded-full border-2 border-green-500 object-cover"
-          />
-          <div>
-            <h1 className="text-3xl font-bold text-white">Md. Mahmud Hossain</h1>
-            <p className="mt-1 text-green-400">
-              Developer | Data Analyst | Designer | Researcher
-            </p>
-            <p className="mt-3 max-w-md text-zinc-300">
-            </p>
-            <p className="mt-3 max-w-md text-zinc-300">
-              Write two short sentences about who you are and what you build.
-            </p>
-          </div>
-        </div>
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar route={route} onNavigate={navigate} />
 
-        <p className="mt-6 text-zinc-400">
-          Type <span className="text-green-400">help</span> to see commands.
-        </p>
-        <Terminal />
-      </TerminalWindow>
-    </main>
+        <main className="flex-1">
+          {route === 'home' && (
+            <HomePage onNavigate={navigate} onOpenProject={setSelectedProject} />
+          )}
+          {route === 'about' && <AboutPage onNavigate={navigate} />}
+          {route === 'work' && <WorkPage onOpenProject={setSelectedProject} />}
+          {route === 'stack' && <StackPage />}
+          {route === 'experience' && <ExperiencePage />}
+          {route === 'awards' && <AwardsPage />}
+          {route === 'contact' && <ContactPage />}
+        </main>
+
+        <Footer onNavigate={navigate} />
+      </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </div>
   )
 }
