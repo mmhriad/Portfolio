@@ -23,6 +23,8 @@ export const profile = {
   location: 'Dhaka, Bangladesh',
   email: 'mahmudhriad251@gmail.com',
   avatar: '/profile.jpeg',
+  cvUrl: '/Md-Mahmud-Hossain_CV.pdf',
+  cvFilename: 'Md-Mahmud-Hossain_CV.pdf',
   tagline:
     'I architect end-to-end web applications, structured relational databases, and data-driven software with clean engineering and solid Computer Science fundamentals.',
   quote:

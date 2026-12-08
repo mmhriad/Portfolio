@@ -92,6 +92,14 @@ export default function Hero({ onNavigate }) {
                 Let&apos;s Work Together
                 <Icon name="arrow-up-right" className="h-4 w-4" />
               </button>
+              <a
+                href={profile.cvUrl}
+                download={profile.cvFilename}
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-accent transition hover:bg-cyan-400/20"
+              >
+                <Icon name="download" className="h-4 w-4" />
+                Download CV
+              </a>
             </div>
 
             {/* Social Row & Location */}

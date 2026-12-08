@@ -37,6 +37,14 @@ export default function ContactPage() {
               <Icon name="mail" className="h-4 w-4" />
               Start a Conversation
             </a>
+            <a
+              href={profile.cvUrl}
+              download={profile.cvFilename}
+              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-accent transition hover:bg-cyan-400/20"
+            >
+              <Icon name="download" className="h-4 w-4" />
+              Download CV
+            </a>
           </div>
 
           {/* Social Link Buttons */}

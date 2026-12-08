@@ -77,6 +77,14 @@ export default function Navbar({ route, onNavigate }) {
           {/* Right CTAs */}
           <div className="hidden items-center gap-2.5 lg:flex">
             <a
+              href={profile.cvUrl}
+              download={profile.cvFilename}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-panel px-3 py-2 text-[13px] font-medium text-muted transition hover:border-cyan-400/40 hover:text-ink"
+            >
+              <Icon name="download" className="h-3.5 w-3.5 text-accent" />
+              CV
+            </a>
+            <a
               href={profile.socials[0].url}
               target="_blank"
               rel="noreferrer"
@@ -163,6 +171,14 @@ export default function Navbar({ route, onNavigate }) {
           </div>
 
           <div className="flex gap-3">
+            <a
+              href={profile.cvUrl}
+              download={profile.cvFilename}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 py-3 text-sm font-medium text-accent"
+            >
+              <Icon name="download" className="h-4 w-4" />
+              CV
+            </a>
             <a
               href={profile.socials[0].url}
               target="_blank"
