@@ -13,7 +13,7 @@ const serviceIcons = ['code', 'database', 'cpu']
 
 export default function HomePage({ onNavigate, onOpenProject }) {
   const featured = projects.find((p) => p.featured) || projects[0]
-  const others = projects.filter((p) => p.id !== featured.id)
+  const others = projects.filter((p) => p.id !== featured.id).slice(0, 6)
 
   return (
     <div>
@@ -134,14 +134,21 @@ export default function HomePage({ onNavigate, onOpenProject }) {
               </div>
               <h3 className="display-2 mt-3 text-2xl text-ink">Academic &amp; Tech Distinction</h3>
 
-              <div className="mt-5 rounded-xl border border-cyan-400/25 bg-cyan-400/[0.06] p-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                  {awards[0].badge}
-                </p>
-                <p className="mt-1 font-display text-base font-semibold text-ink">
-                  {awards[0].title}
-                </p>
-                <p className="mt-0.5 text-xs text-muted">{awards[0].organizer}</p>
+              <div className="mt-5 space-y-3">
+                {awards.map((award) => (
+                  <div
+                    key={award.title}
+                    className="rounded-xl border border-cyan-400/25 bg-cyan-400/[0.06] p-4"
+                  >
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                      {award.badge}
+                    </p>
+                    <p className="mt-1 font-display text-base font-semibold text-ink">
+                      {award.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted">{award.organizer}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

@@ -37,13 +37,6 @@ export default function ContactPage() {
               <Icon name="mail" className="h-4 w-4" />
               Start a Conversation
             </a>
-            <a
-              href={`tel:${profile.phoneHref}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-line bg-abyss px-5 py-3 text-sm font-medium text-ink transition hover:border-cyan-400/40"
-            >
-              <Icon name="phone" className="h-4 w-4 text-accent" />
-              {profile.phone}
-            </a>
           </div>
 
           {/* Social Link Buttons */}

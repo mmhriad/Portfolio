@@ -73,13 +73,6 @@ export default function Footer({ onNavigate }) {
             >
               <Icon name="mail" className="h-4 w-4" />
             </a>
-            <a
-              href={`tel:${profile.phoneHref}`}
-              aria-label="Call"
-              className="card-line flex h-10 w-10 items-center justify-center rounded-xl text-muted transition hover:border-cyan-400/40 hover:text-accent"
-            >
-              <Icon name="phone" className="h-4 w-4" />
-            </a>
             <button
               type="button"
               onClick={scrollTop}

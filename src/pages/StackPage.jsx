@@ -7,12 +7,20 @@ const categoryIcon = {
   'Frontend & UI': 'layers',
   'Backend & DB': 'database',
   'Data & ML': 'cpu',
+  'Tools & Networking': 'server',
 }
 
 export default function StackPage() {
   const [filter, setFilter] = useState('All')
 
-  const categories = ['All', 'Languages', 'Frontend & UI', 'Backend & DB', 'Data & ML']
+  const categories = [
+    'All',
+    'Languages',
+    'Frontend & UI',
+    'Backend & DB',
+    'Data & ML',
+    'Tools & Networking',
+  ]
   const counts = Object.fromEntries(
     categories.map((cat) => [
       cat,
@@ -29,8 +37,8 @@ export default function StackPage() {
         Tools I use to build real systems.
       </h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-        From low-level C/C++ and Java OOP to React.JS, Next.JS, FastAPI, Python ML libraries, and
-        enterprise relational databases.
+        From C/C++ (OpenGL 3.3), 8086 Assembly, and Java OOP to React.JS, Express, PostgreSQL,
+        Oracle PL/SQL, Machine Learning &amp; Deep Learning pipelines, and networking tools.
       </p>
 
       {/* Filter Pills */}

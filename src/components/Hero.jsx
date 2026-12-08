@@ -115,13 +115,6 @@ export default function Hero({ onNavigate }) {
                 <Icon name="mail" className="h-3.5 w-3.5" />
                 Email
               </a>
-              <a
-                href={`tel:${profile.phoneHref}`}
-                className="inline-flex items-center gap-1.5 transition hover:text-accent"
-              >
-                <Icon name="phone" className="h-3.5 w-3.5" />
-                {profile.phone}
-              </a>
             </div>
 
             <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-faint">

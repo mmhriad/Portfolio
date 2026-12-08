@@ -5,7 +5,15 @@ import { FeaturedProjectCard, ProjectCard } from '../components/ProjectViews'
 export default function WorkPage({ onOpenProject }) {
   const [filter, setFilter] = useState('All')
 
-  const categories = ['All', 'Full-Stack', 'Desktop', 'Python', 'Web']
+  const categories = [
+    'All',
+    'Full-Stack',
+    'ML & Research',
+    'Desktop',
+    'Systems & Graphics',
+    'Database & Network',
+    'Web',
+  ]
   const counts = Object.fromEntries(
     categories.map((cat) => [
       cat,
@@ -23,8 +31,9 @@ export default function WorkPage({ onOpenProject }) {
       <p className="eyebrow">— Selected Work</p>
       <h1 className="display-1 mt-3 text-3xl text-ink sm:text-5xl">Selected Work</h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-        Software engineering projects from my GitHub repositories — spanning full-stack web
-        portals, JavaFX retail desktop systems, Python utilities, and interactive React apps.
+        Software engineering, research, and systems projects from my GitHub repositories — spanning
+        full-stack web portals, ML/DL network intrusion detection, OpenGL 3D graphics, JavaFX
+        desktop apps, Oracle PL/SQL, 8086 Assembly, and Cisco networking.
       </p>
 
       {/* Filter Pills */}
