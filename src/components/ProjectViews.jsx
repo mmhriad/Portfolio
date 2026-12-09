@@ -3,16 +3,16 @@ import { Icon } from './Icons'
 
 function MockBrowserPreview({ project }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-abyss/90">
+    <div className="min-w-0 w-full overflow-hidden rounded-xl border border-line bg-abyss/90">
       {/* Window Bar */}
-      <div className="flex items-center justify-between border-b border-line bg-panel2/80 px-3.5 py-2">
-        <div className="flex items-center gap-1.5">
+      <div className="flex min-w-0 items-center justify-between gap-2 border-b border-line bg-panel2/80 px-3 py-2 sm:px-3.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
         </div>
-        <span className="truncate px-2 font-mono text-[10px] text-faint">{project.previewUrl}</span>
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-accent">
+        <span className="min-w-0 truncate px-2 font-mono text-[10px] text-faint">{project.previewUrl}</span>
+        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-accent">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {project.live ? 'live' : 'repo'}
         </span>
@@ -140,8 +140,8 @@ export function FeaturedProjectCard({ project, onOpen }) {
 
 export function ProjectCard({ project, onOpen }) {
   return (
-    <article className="card-line card-sheen flex flex-col justify-between rounded-2xl p-6 transition hover:border-cyan-400/35">
-      <div>
+    <article className="card-line card-sheen flex min-w-0 flex-col justify-between rounded-2xl p-5 transition hover:border-cyan-400/35 sm:p-6">
+      <div className="min-w-0">
         <MockBrowserPreview project={project} />
 
         <div className="mt-5 flex items-center justify-between">
@@ -229,7 +229,7 @@ export function ProjectModal({ project, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="card-line card-sheen fade-up max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6 sm:p-8"
+        className="card-line card-sheen fade-up max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>

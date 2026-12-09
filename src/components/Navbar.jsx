@@ -33,18 +33,18 @@ export default function Navbar({ route, onNavigate }) {
           <button
             type="button"
             onClick={() => go('home')}
-            className="flex items-center gap-3 text-left transition hover:opacity-90"
+            className="flex min-w-0 items-center gap-2.5 text-left transition hover:opacity-90 sm:gap-3"
           >
             <img
               src={profile.avatar}
               alt={profile.name}
-              className="h-9 w-9 rounded-full object-cover object-top ring-1 ring-cyan-400/40"
+              className="h-9 w-9 shrink-0 rounded-full object-cover object-top ring-1 ring-cyan-400/40"
             />
-            <div className="leading-tight">
-              <p className="font-display text-sm font-semibold text-ink sm:text-[15px]">
+            <div className="min-w-0 leading-tight">
+              <p className="truncate font-display text-sm font-semibold text-ink sm:text-[15px]">
                 {profile.name}
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              <p className="truncate font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:text-[10px] sm:tracking-[0.2em]">
                 {profile.shortRole}
               </p>
             </div>
@@ -124,7 +124,7 @@ export default function Navbar({ route, onNavigate }) {
 
       {/* Mobile Full-screen Drawer */}
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-between bg-void/95 p-6 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col justify-between gap-6 overflow-y-auto bg-void/95 p-5 backdrop-blur-xl sm:p-6 lg:hidden">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img

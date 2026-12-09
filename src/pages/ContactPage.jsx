@@ -17,7 +17,7 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-10 pt-10 sm:px-6 lg:pt-16">
-      <div className="card-line card-sheen bg-grid-canvas relative overflow-hidden rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16">
+      <div className="card-line card-sheen bg-grid-canvas relative overflow-hidden rounded-3xl px-5 py-10 text-center sm:px-12 sm:py-16">
         <div className="relative z-10 mx-auto max-w-2xl">
           <p className="eyebrow">Contact</p>
           <h1 className="display-1 mt-4 text-4xl text-ink sm:text-5xl">
@@ -29,10 +29,10 @@ export default function ContactPage() {
           </p>
 
           {/* Primary CTA */}
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={`mailto:${profile.email}`}
-              className="btn-shine inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-void transition hover:brightness-110"
+              className="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-void transition hover:brightness-110 sm:w-auto"
             >
               <Icon name="mail" className="h-4 w-4" />
               Start a Conversation
@@ -40,7 +40,7 @@ export default function ContactPage() {
             <a
               href={profile.cvUrl}
               download={profile.cvFilename}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-accent transition hover:bg-cyan-400/20"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-accent transition hover:bg-cyan-400/20 sm:w-auto"
             >
               <Icon name="download" className="h-4 w-4" />
               Download CV

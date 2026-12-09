@@ -8,10 +8,10 @@ export default function Hero({ onNavigate }) {
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:pt-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.06fr_0.94fr]">
+      <section className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-10 lg:pt-14">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
           {/* Left Column */}
-          <div>
+          <div className="min-w-0">
             {/* Pinging status badge */}
             <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 font-mono text-[10px] uppercase leading-snug tracking-[0.14em] text-accent sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
               <span className="relative flex h-2 w-2 shrink-0">
@@ -22,7 +22,7 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Stacked Display Headline */}
-            <h1 className="display-1 mt-6 text-[clamp(2.75rem,5.8vw,4.5rem)] leading-[1.04] text-ink">
+            <h1 className="display-1 mt-6 text-[clamp(2.15rem,8.5vw,4.5rem)] leading-[1.06] text-ink">
               Think in <span className="text-outline">Systems.</span>
               <br />
               Ship with{' '}
@@ -60,7 +60,7 @@ export default function Hero({ onNavigate }) {
               end-to-end full-stack applications and data-driven software with{' '}
               {profile.highlights.map((item, i) => (
                 <span key={item}>
-                  <code className="mx-0.5 rounded border border-cyan-400/25 bg-cyan-400/10 px-1.5 py-0.5 font-mono text-xs text-accent">
+                  <code className="mx-0.5 inline-block rounded border border-cyan-400/25 bg-cyan-400/10 px-1.5 py-0.5 font-mono text-xs text-accent">
                     {item}
                   </code>
                   {i < profile.highlights.length - 1 ? ' ' : ''}
@@ -75,11 +75,11 @@ export default function Hero({ onNavigate }) {
             </blockquote>
 
             {/* Action Buttons */}
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => onNavigate('projects')}
-                className="btn-shine inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-void transition hover:brightness-110"
+                className="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-void transition hover:brightness-110 sm:w-auto"
               >
                 View My Projects
                 <Icon name="arrow-right" className="h-4 w-4" />
@@ -87,7 +87,7 @@ export default function Hero({ onNavigate }) {
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-5 py-3 text-sm font-medium text-ink transition hover:border-cyan-400/40"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-panel px-5 py-3 text-sm font-medium text-ink transition hover:border-cyan-400/40 sm:w-auto"
               >
                 Let&apos;s Work Together
                 <Icon name="arrow-up-right" className="h-4 w-4" />
@@ -95,7 +95,7 @@ export default function Hero({ onNavigate }) {
               <a
                 href={profile.cvUrl}
                 download={profile.cvFilename}
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-accent transition hover:bg-cyan-400/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-accent transition hover:bg-cyan-400/20 sm:w-auto"
               >
                 <Icon name="download" className="h-4 w-4" />
                 Download CV
@@ -131,11 +131,11 @@ export default function Hero({ onNavigate }) {
             </p>
 
             {/* KPI Metrics */}
-            <div className="mt-8 grid max-w-lg grid-cols-3 gap-3 border-t border-line pt-6 sm:gap-6">
+            <div className="mt-8 grid max-w-lg grid-cols-3 gap-2.5 border-t border-line pt-6 sm:gap-6">
               {profile.metrics.map((m) => (
-                <div key={m.label}>
+                <div key={m.label} className="min-w-0">
                   <p className="display-2 text-xl text-ink sm:text-3xl">{m.value}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                  <p className="mt-1 break-words font-mono text-[9px] uppercase leading-snug tracking-[0.08em] text-faint sm:text-[10px] sm:tracking-[0.16em]">
                     {m.label}
                   </p>
                 </div>
@@ -144,7 +144,7 @@ export default function Hero({ onNavigate }) {
           </div>
 
           {/* Right Column: SYSTEM.ARCH Card */}
-          <div className="card-line card-sheen glow-accent rounded-2xl p-5 sm:p-6">
+          <div className="card-line card-sheen glow-accent min-w-0 rounded-2xl p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between font-mono text-[11px] tracking-[0.2em]">
               <span className="text-muted">SYSTEM.ARCH</span>
               <span className="inline-flex items-center gap-1.5 text-accent">
@@ -163,7 +163,9 @@ export default function Hero({ onNavigate }) {
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-ink">{layer.title}</p>
-                        <p className="truncate font-mono text-[11px] text-faint">{layer.meta}</p>
+                        <p className="break-words font-mono text-[11px] leading-snug text-faint">
+                          {layer.meta}
+                        </p>
                       </div>
                     </div>
                     <span className="shrink-0 rounded border border-line bg-panel2 px-2 py-0.5 font-mono text-[10px] text-muted">

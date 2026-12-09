@@ -14,7 +14,7 @@ export default function ExperiencePage() {
 
       <div className="mt-8 grid gap-6">
         {experience.map((job) => (
-          <div key={job.role} className="card-line card-sheen rounded-2xl p-6 sm:p-7">
+          <div key={job.role} className="card-line card-sheen min-w-0 rounded-2xl p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-accent">
@@ -54,7 +54,7 @@ export default function ExperiencePage() {
 
         <div className="mt-6 space-y-4">
           {education.map((edu, idx) => (
-            <div key={edu.degree} className="card-line card-sheen rounded-2xl p-6">
+            <div key={edu.degree} className="card-line card-sheen min-w-0 rounded-2xl p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-accent">
@@ -104,7 +104,7 @@ export default function ExperiencePage() {
           {coCurricular.map((item) => (
             <div
               key={`${item.role}-${item.org}`}
-              className="card-line card-sheen flex items-start gap-3.5 rounded-2xl p-5 transition hover:border-cyan-400/35"
+              className="card-line card-sheen flex min-w-0 items-start gap-3.5 rounded-2xl p-5 transition hover:border-cyan-400/35"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-400/25 bg-cyan-400/10 text-accent">
                 <Icon name="users" className="h-4 w-4" />

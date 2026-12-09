@@ -69,13 +69,13 @@ export default function StackPage() {
         {filtered.map((skill) => (
           <div
             key={skill.name}
-            className="card-line card-sheen fade-up flex items-center gap-3.5 rounded-2xl p-4 transition hover:border-cyan-400/40"
+            className="card-line card-sheen fade-up flex min-w-0 items-center gap-3.5 rounded-2xl p-4 transition hover:border-cyan-400/40"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-accent">
               <Icon name={categoryIcon[skill.cat] || 'code'} className="h-4 w-4" />
             </div>
-            <div>
-              <p className="font-display text-base font-semibold text-ink">{skill.name}</p>
+            <div className="min-w-0">
+              <p className="break-words font-display text-base font-semibold text-ink">{skill.name}</p>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                 {skill.cat}
               </p>

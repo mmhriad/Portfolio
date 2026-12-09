@@ -53,7 +53,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-void text-ink">
+    <div className="relative min-h-screen overflow-x-clip bg-void text-ink">
       {/* Background architectural grid & subtle cyan radial ambiance */}
       <div className="bg-grid-canvas bg-grid-mask pointer-events-none fixed inset-0 z-0" />
       <div

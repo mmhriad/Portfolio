@@ -20,7 +20,7 @@ export default function HomePage({ onNavigate, onOpenProject }) {
       <Hero onNavigate={onNavigate} />
 
       {/* Selected Projects Preview */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">— Selected Projects</p>
@@ -40,7 +40,7 @@ export default function HomePage({ onNavigate, onOpenProject }) {
 
         <div className="mt-8 space-y-6">
           <FeaturedProjectCard project={featured} onOpen={onOpenProject} />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((project) => (
               <ProjectCard key={project.id} project={project} onOpen={onOpenProject} />
             ))}
@@ -50,7 +50,7 @@ export default function HomePage({ onNavigate, onOpenProject }) {
 
       {/* What I Build / Services Preview */}
       <section className="border-t border-line/70">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
           <p className="eyebrow">— What I Build</p>
           <h2 className="display-2 mt-3 text-3xl text-ink sm:text-4xl">Core Engineering Focus</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
@@ -58,9 +58,9 @@ export default function HomePage({ onNavigate, onOpenProject }) {
             to deliver practical, maintainable software.
           </p>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((svc, idx) => (
-              <div key={svc.num} className="card-line card-sheen rounded-2xl p-6">
+              <div key={svc.num} className="card-line card-sheen min-w-0 rounded-2xl p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-accent">
                     <Icon name={serviceIcons[idx]} className="h-5 w-5" />
@@ -89,10 +89,10 @@ export default function HomePage({ onNavigate, onOpenProject }) {
 
       {/* Experience & Academic Excellence Snapshot */}
       <section className="border-t border-line/70">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Active Roles */}
-            <div className="card-line card-sheen rounded-2xl p-6 sm:p-7">
+            <div className="card-line card-sheen min-w-0 rounded-2xl p-5 sm:p-7">
               <div className="flex items-center justify-between">
                 <p className="eyebrow">— Experience</p>
                 <button
@@ -121,7 +121,7 @@ export default function HomePage({ onNavigate, onOpenProject }) {
             </div>
 
             {/* Academic Honors & Awards */}
-            <div className="card-line card-sheen rounded-2xl p-6 sm:p-7">
+            <div className="card-line card-sheen min-w-0 rounded-2xl p-5 sm:p-7">
               <div className="flex items-center justify-between">
                 <p className="eyebrow">— Honors &amp; Awards</p>
                 <button

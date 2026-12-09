@@ -63,7 +63,7 @@ export default function WorkPage({ onOpenProject }) {
       <div className="mt-8 space-y-6">
         {featured && <FeaturedProjectCard project={featured} onOpen={onOpenProject} />}
         {gridItems.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {gridItems.map((project) => (
               <ProjectCard key={project.id} project={project} onOpen={onOpenProject} />
             ))}

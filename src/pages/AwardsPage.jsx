@@ -20,7 +20,7 @@ export default function AwardsPage() {
       {/* Competition Award */}
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {awards.map((award) => (
-          <div key={award.title} className="card-line card-sheen rounded-2xl p-6 sm:p-8">
+          <div key={award.title} className="card-line card-sheen min-w-0 rounded-2xl p-5 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-400/10 text-accent">

@@ -41,9 +41,9 @@ export default function AboutPage({ onNavigate }) {
       </p>
 
       {/* Hero Split with Larger Portrait */}
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
         {/* Large Framed Portrait Card */}
-        <div className="card-line card-sheen glow-accent overflow-hidden rounded-3xl p-4 sm:p-5">
+        <div className="card-line card-sheen glow-accent min-w-0 overflow-hidden rounded-3xl p-4 sm:p-5">
           <div className="relative overflow-hidden rounded-2xl border border-line bg-abyss">
             <img
               src={profile.avatar}
@@ -51,9 +51,9 @@ export default function AboutPage({ onNavigate }) {
               className="aspect-[4/5] w-full object-cover object-top transition duration-500 hover:scale-[1.02]"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-void/95 via-void/50 to-transparent" />
-            <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
+            <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-2">
               <div>
-                <h2 className="display-2 text-xl text-ink sm:text-2xl">{profile.name}</h2>
+                <h2 className="display-2 text-lg text-ink sm:text-2xl">{profile.name}</h2>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                   Full Stack Developer · TA
                 </p>
@@ -74,7 +74,7 @@ export default function AboutPage({ onNavigate }) {
         </div>
 
         {/* Right Narrative + Pillars */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <div className="space-y-4 text-[15px] leading-relaxed text-muted">
             <p>
               I am <span className="font-medium text-ink">{profile.name}</span>, a Computer
@@ -163,7 +163,7 @@ export default function AboutPage({ onNavigate }) {
           </span>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           {workflowSteps.map((step) => (
             <div key={step.num} className="rounded-xl border border-line bg-abyss/80 p-4">
               <p className="font-mono text-xs text-accent">{step.num}</p>

@@ -12,11 +12,11 @@ export default function Footer({ onNavigate }) {
     <footer className="mt-16 border-t border-line bg-abyss/50">
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6">
         {/* Giant translucent watermark */}
-        <p className="display-1 gradient-text select-none text-[clamp(3.25rem,11vw,8rem)] leading-none opacity-25">
+        <p className="display-1 gradient-text select-none text-[clamp(2.5rem,11vw,8rem)] leading-none opacity-25">
           Let&apos;s build.
         </p>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr_auto] lg:items-center">
+        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_auto] lg:items-center lg:gap-10">
           {/* Left Identity */}
           <div>
             <div className="flex items-center gap-3">
@@ -85,11 +85,11 @@ export default function Footer({ onNavigate }) {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-mono text-xs text-faint">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 font-mono text-xs text-faint">
           <span>
             © {CURRENT_YEAR} {profile.name} · {profile.location}
           </span>
-          <span>{profile.fullStackSummary}</span>
+          <span className="break-words">{profile.fullStackSummary}</span>
         </div>
       </div>
     </footer>
