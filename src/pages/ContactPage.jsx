@@ -65,8 +65,8 @@ export default function ContactPage() {
           </div>
 
           {/* Copy Email Pill */}
-          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-line bg-void/80 px-4 py-2">
-            <span className="font-mono text-xs text-ink">{profile.email}</span>
+          <div className="mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-3 rounded-2xl border border-line bg-void/80 px-4 py-2 sm:rounded-full">
+            <span className="break-all font-mono text-xs text-ink">{profile.email}</span>
             <button
               type="button"
               onClick={copyEmail}

@@ -13,12 +13,12 @@ export default function Hero({ onNavigate }) {
           {/* Left Column */}
           <div>
             {/* Pinging status badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 font-mono text-[10px] uppercase leading-snug tracking-[0.14em] text-accent sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              {profile.statusBadge}
+              <span className="break-words">{profile.statusBadge}</span>
             </div>
 
             {/* Stacked Display Headline */}
@@ -78,10 +78,10 @@ export default function Hero({ onNavigate }) {
             <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('work')}
+                onClick={() => onNavigate('projects')}
                 className="btn-shine inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-void transition hover:brightness-110"
               >
-                View My Work
+                View My Project
                 <Icon name="arrow-right" className="h-4 w-4" />
               </button>
               <button
@@ -131,10 +131,10 @@ export default function Hero({ onNavigate }) {
             </p>
 
             {/* KPI Metrics */}
-            <div className="mt-8 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6">
+            <div className="mt-8 grid max-w-lg grid-cols-3 gap-3 border-t border-line pt-6 sm:gap-6">
               {profile.metrics.map((m) => (
                 <div key={m.label}>
-                  <p className="display-2 text-2xl text-ink sm:text-3xl">{m.value}</p>
+                  <p className="display-2 text-xl text-ink sm:text-3xl">{m.value}</p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                     {m.label}
                   </p>
@@ -156,17 +156,17 @@ export default function Hero({ onNavigate }) {
             <div className="space-y-2.5">
               {architectureLayers.map((layer, idx) => (
                 <div key={layer.title}>
-                  <div className="flex items-center justify-between rounded-xl border border-line bg-abyss/80 px-3.5 py-3 transition hover:border-cyan-400/35">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-abyss/80 px-3 py-3 transition hover:border-cyan-400/35 sm:px-3.5">
+                    <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-400/25 bg-cyan-400/10 text-accent">
                         <Icon name={layerIcons[idx]} className="h-4 w-4" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-sm font-medium text-ink">{layer.title}</p>
-                        <p className="font-mono text-[11px] text-faint">{layer.meta}</p>
+                        <p className="truncate font-mono text-[11px] text-faint">{layer.meta}</p>
                       </div>
                     </div>
-                    <span className="rounded border border-line bg-panel2 px-2 py-0.5 font-mono text-[10px] text-muted">
+                    <span className="shrink-0 rounded border border-line bg-panel2 px-2 py-0.5 font-mono text-[10px] text-muted">
                       {layer.tag}
                     </span>
                   </div>

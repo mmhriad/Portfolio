@@ -65,9 +65,9 @@ function MockBrowserPreview({ project }) {
 
 export function FeaturedProjectCard({ project, onOpen }) {
   return (
-    <div className="card-line card-sheen rounded-2xl p-6 sm:p-8">
+    <div className="card-line card-sheen rounded-2xl p-5 sm:p-8">
       <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
               Featured

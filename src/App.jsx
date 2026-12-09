@@ -69,7 +69,7 @@ export default function App() {
             <HomePage onNavigate={navigate} onOpenProject={setSelectedProject} />
           )}
           {route === 'about' && <AboutPage onNavigate={navigate} />}
-          {route === 'work' && <WorkPage onOpenProject={setSelectedProject} />}
+          {route === 'projects' && <WorkPage onOpenProject={setSelectedProject} />}
           {route === 'stack' && <StackPage />}
           {route === 'experience' && <ExperiencePage />}
           {route === 'awards' && <AwardsPage />}

@@ -19,28 +19,28 @@ export default function HomePage({ onNavigate, onOpenProject }) {
     <div>
       <Hero onNavigate={onNavigate} />
 
-      {/* Selected Work Preview */}
+      {/* Selected Project Preview */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">— Selected Work</p>
+            <p className="eyebrow">— Selected Project</p>
             <h2 className="display-2 mt-3 max-w-2xl text-3xl text-ink sm:text-4xl">
               Systems &amp; apps I&apos;ve designed and engineered.
             </h2>
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('work')}
+            onClick={() => onNavigate('projects')}
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-panel px-4 py-2 text-xs font-medium text-ink transition hover:border-cyan-400/40"
           >
-            View All Work
+            View All Project
             <Icon name="arrow-right" className="h-3.5 w-3.5" />
           </button>
         </div>
 
         <div className="mt-8 space-y-6">
           <FeaturedProjectCard project={featured} onOpen={onOpenProject} />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map((project) => (
               <ProjectCard key={project.id} project={project} onOpen={onOpenProject} />
             ))}

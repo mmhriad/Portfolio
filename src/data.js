@@ -1,7 +1,7 @@
 export const navRoutes = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Project' },
   { id: 'stack', label: 'Stack' },
   { id: 'experience', label: 'Experience' },
   { id: 'awards', label: 'Awards' },
