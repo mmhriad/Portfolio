@@ -81,7 +81,7 @@ export default function Hero({ onNavigate }) {
                 onClick={() => onNavigate('projects')}
                 className="btn-shine inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-void transition hover:brightness-110"
               >
-                View My Project
+                View My Projects
                 <Icon name="arrow-right" className="h-4 w-4" />
               </button>
               <button

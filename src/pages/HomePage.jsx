@@ -19,11 +19,11 @@ export default function HomePage({ onNavigate, onOpenProject }) {
     <div>
       <Hero onNavigate={onNavigate} />
 
-      {/* Selected Project Preview */}
+      {/* Selected Projects Preview */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">— Selected Project</p>
+            <p className="eyebrow">— Selected Projects</p>
             <h2 className="display-2 mt-3 max-w-2xl text-3xl text-ink sm:text-4xl">
               Systems &amp; apps I&apos;ve designed and engineered.
             </h2>
@@ -33,7 +33,7 @@ export default function HomePage({ onNavigate, onOpenProject }) {
             onClick={() => onNavigate('projects')}
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-panel px-4 py-2 text-xs font-medium text-ink transition hover:border-cyan-400/40"
           >
-            View All Project
+            View All Projects
             <Icon name="arrow-right" className="h-3.5 w-3.5" />
           </button>
         </div>
